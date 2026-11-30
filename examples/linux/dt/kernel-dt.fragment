@@ -1,0 +1,8 @@
+# Options on top of kernel.fragment and hw/kernel-hw.fragment for the device tree of Chapter 5
+# of Volume 2: a pin controller that is a block of memory, the clock of fixed rate, the
+# real time clock of the QEMU machine virt, and debugfs to read what the pin controller did.
+CONFIG_PINCTRL=y
+CONFIG_PINCTRL_SINGLE=y
+CONFIG_RTC_CLASS=y
+CONFIG_RTC_DRV_PL031=y
+CONFIG_DEBUG_FS=y

@@ -1,0 +1,5 @@
+config BR2_PACKAGE_GPIO_LINE
+	bool "gpio-line"
+	help
+	  Drives one GPIO line through the character device and
+	  reads the value back.

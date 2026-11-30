@@ -1,0 +1,20 @@
+#!/bin/sh
+# The first process of the initramfs of Chapter 5 of Volume 2. It prints what the device tree
+# gave the kernel, with each command after a "# " line, and then switches the machine off.
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t debugfs debugfs /sys/kernel/debug
+mount -t devtmpfs devtmpfs /dev
+run() {
+    echo "# $1"
+    eval "$1"
+}
+run "tr -d '\\000' < /proc/device-tree/model; echo"
+run "dmesg | grep -E 'pinctrl-single|PL061|rtc0|PL011 rev' | sed 's/^.[ 0-9.]*. //' | cut -c1-90"
+run "ls -1 --color=never /sys/bus/amba/devices"
+run "ls -1 --color=never /sys/class/rtc /dev/gpiochip0"
+run "grep -E 'pl011|pl031|pl061' /proc/interrupts | cut -c1-70"
+run "sed 's/ controller pinctrl-single//' /sys/kernel/debug/pinctrl/pinctrl-handles"
+run "grep -E '^pin (4|5|8) ' /sys/kernel/debug/pinctrl/*/pins"
+run "sed -n '1,2p;/clk24mhz/p' /sys/kernel/debug/clk/clk_summary | cut -c1-80"
+poweroff -f

@@ -36,3 +36,14 @@ add_thread_demo(bqueue_demo src/bqueue.c src/bqueue_demo.c)
 add_thread_demo(deadlock src/deadlock.c)
 add_thread_demo(sched src/sched.c)
 add_thread_demo(stack src/stack.c)
+
+# Release and acquire (publish.c), mutex types (mutex_kinds.c) and the protocols of a
+# mutex under SCHED_FIFO (inversion.c, which needs the right to set real-time priorities).
+add_thread_demo(publish_acqrel src/publish.c)
+add_thread_demo(publish_relaxed src/publish.c)
+target_compile_definitions(publish_relaxed PRIVATE ORDER_RELAXED)
+add_thread_demo(publish_seqcst src/publish.c)
+target_compile_definitions(publish_seqcst PRIVATE ORDER_SEQ_CST)
+add_thread_demo(mutex_kinds src/mutex_kinds.c)
+add_executable(inversion src/inversion.c)
+target_link_libraries(inversion PRIVATE Threads::Threads)
