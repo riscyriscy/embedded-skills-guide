@@ -1,0 +1,9 @@
+7d240f983859 app/app_sensor.c -Wconversion conversion from 'uint32_t' {aka 'unsigned int'} to 'uint8_t' {aka 'unsigned char'} may change value
+92e4c926f20b app/app_sensor.c -Wsign-conversion unsigned conversion from 'int' to 'uint32_t' {aka 'unsigned int'} changes value from '-2147483648' to '2147483648'
+a81500155d1f app/app_sensor.c shiftTooManyBitsSigned Shifting signed 32-bit value by 31 bits is implementation-defined behaviour
+1368b2707b17 sdk/chip_hal.h -Wconversion conversion from 'int32_t' {aka 'int'} to 'uint16_t' {aka 'short unsigned int'} may change value
+15001dc6483b sdk/chip_hal.h -Wsign-conversion unsigned conversion from 'int' to 'uint32_t' {aka 'unsigned int'} changes value from '-2147483648' to '2147483648'
+f64f4b66a907 sdk/chip_hal.h clang-analyzer-core.uninitialized.UndefReturn Undefined or garbage value returned to caller
+3670a1fdb269 sdk/chip_hal.h shiftTooManyBitsSigned Shifting signed 32-bit value by 31 bits is implementation-defined behaviour
+a9f7fed0cb48 sdk/chip_hal.h unassignedVariable Variable 'status' is not assigned a value.
+adf38e4a23e8 sdk/chip_hal.h uninitvar Uninitialized variable: status

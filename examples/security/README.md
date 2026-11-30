@@ -1,6 +1,6 @@
 # examples/security
 
-Programs for Chapter 15 of Volume 2 of the Embedded Skills Guide, security practice.
+Programs for Chapter 14 of Volume 2 of the Embedded Skills Guide, security practice.
 
 | File | Purpose |
 |---|---|

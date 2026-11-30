@@ -33,7 +33,7 @@ Chapter 1 of Volume 1, and in `docker/`.
 | `docker/` | The build image with pinned tools and the image of the pipeline |
 | `tools/`, `tools/sfw/` | Scripts for checks, size reports, changelogs, requirement tracing, secret scans, battery estimates, debugging, the release and the documentation build, and a Python dashboard of pipeline reports |
 | `docs/`, `mkdocs.yml` | The documentation site, the Doxygen settings and the review checklist |
-| `examples/` | Programs for the language, testing, practice, size, process, concurrency, tracing, security, Linux, debugging, update and documentation chapters; the project build does not use them. `examples/run.sh` builds and runs one of them for the host or the Cortex-M4 |
+| `examples/` | Programs for the language, static analysis, linker layout, testing, practice, size, process, concurrency, tracing, security, Linux, debugging, update and documentation chapters; the project build does not use them. `examples/run.sh` builds and runs one of them for the host or the Cortex-M4 |
 | `.clang-format`, `.clang-tidy`, `.clangd`, `.editorconfig`, `.vscode/`, `.githooks/` | Editor, formatter, analyzer and hook settings |
 
 The history has roughly one commit for each part of the two volumes, from the tooling of Volume 1 to the Linux hardware examples, so `git log` shows the project as it stood after each part. The commit titles number the parts through both volumes: Parts 1 to 4 are the parts of Volume 1, and Parts 5 to 8 are the four parts of Volume 2. The tag `v0.1.0` marks the first commit.

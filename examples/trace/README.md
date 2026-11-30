@@ -1,6 +1,6 @@
 # examples/trace
 
-Programs for Chapter 14 of Volume 2 of the Embedded Skills Guide, tracing in RAM.
+Programs for Chapter 13 of Volume 2 of the Embedded Skills Guide, tracing in RAM.
 
 | File | Purpose |
 |---|---|

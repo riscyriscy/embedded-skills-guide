@@ -1,6 +1,6 @@
 # examples/linux/module
 
-A kernel module for Chapter 16 of Volume 2 of the Embedded Skills Guide.
+A kernel module for Chapter 15 of Volume 2 of the Embedded Skills Guide.
 
 | File | Purpose |
 |---|---|

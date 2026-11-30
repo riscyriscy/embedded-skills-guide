@@ -1,5 +1,5 @@
 /* Policy for a product: keep the place of the failure in the record that survives the reset, then reset.
-   The record is read by the next boot (Chapter 13 of Volume 2). */
+   The record is read by the next boot (Chapter 12 of Volume 2). */
 #include <stdint.h>
 
 #include "require.h"

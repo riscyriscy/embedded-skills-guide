@@ -1,6 +1,6 @@
 # examples/watchdog
 
-Programs for Chapter 13 of Volume 2 of the Embedded Skills Guide, watchdogs and reset reasons. They run under QEMU (machine mps2-an386) with the start-up code and the linker script in this folder.
+Programs for Chapter 12 of Volume 2 of the Embedded Skills Guide, watchdogs and reset reasons. They run under QEMU (machine mps2-an386) with the start-up code and the linker script in this folder.
 
 | File | Purpose |
 |---|---|
