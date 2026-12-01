@@ -63,11 +63,24 @@ stage_static() { tools/static_check.sh; }
 # This stage is not part of "all": a runner needs Doxygen, Graphviz and MkDocs for it.
 stage_docs() { tools/docs.sh; }
 
-# The tests on a board that is connected to the machine of the pipeline. BOARD_TTY names its serial port.
+# The tests on a board that is connected to the machine of the pipeline. BOARD_TTY
+# names its serial port. The power is cycled before each try, so every run starts from
+# a board that has just started, and a board that stays silent gets one more cycle
+# (exit status 3 of the test program means silence).
 # This stage is not part of "all": a runner without the board cannot run it.
 stage_board() {
     : "${BOARD_TTY:?BOARD_TTY is not set: the stage needs the serial port of the board}"
-    python3 examples/testing/target_test.py --device "$BOARD_TTY" --baud 115200 --junit "$reports/junit-board.xml"
+    local try status=0
+    for try in 1 2; do
+        tools/board_power.sh cycle || return 1
+        python3 examples/testing/target_test.py --device "$BOARD_TTY" --baud 115200 \
+            --timeout "${BOARD_TIMEOUT:-20}" \
+            --junit "$reports/junit-board.xml" && return 0
+        status=$?
+        [ "$status" -eq 3 ] || return "$status"
+        echo "board: no output after power cycle $try"
+    done
+    return "$status"
 }
 
 # The identity of the run: what the version stamp says, which commit and when.
