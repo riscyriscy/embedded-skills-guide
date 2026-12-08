@@ -28,3 +28,9 @@ Every item is a check that a reviewer can answer from the diff, the test output 
 - [ ] The commit message starts with a type (feat, fix, perf, docs, test, build, refactor, chore), and a breaking change has "!" after it.
 - [ ] A requirement that the change touches is named in the test (REQ-nnn), and tools/trace.py still reports every requirement covered.
 - [ ] No secret, key or password is in the diff, and tools/secret_scan.sh reports no finding.
+
+## A change written with an assistant
+
+- [ ] No test was changed in the same commit to agree with new behaviour, unless the description says why.
+- [ ] No limit, gate, warning option or suppression was changed to make a stage pass.
+- [ ] Every register, API call and number that came from the assistant is in the manual, the headers or the datasheet of the part.

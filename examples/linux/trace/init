@@ -1,0 +1,68 @@
+#!/bin/busybox sh
+# First stage for the tracing and profiling runs of Chapter 13 of Volume 2: mount the pseudo file systems, use
+# ftrace on the kernel, run cyclictest under the latency tracers, profile the program hot with perf, and power
+# off. The program prints each command after the prompt, as a shell session would. The commands that restore
+# the state of the tracer between the runs are not printed.
+/bin/busybox --install -s /bin
+mkdir -p /proc /sys /dev /tmp
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mount -t tmpfs tmpfs /tmp
+mkdir -p /dev/shm
+mount -t tmpfs tmpfs /dev/shm
+mount -t tracefs tracefs /sys/kernel/tracing
+run() { echo "sensorfw# $*"; eval "$*"; }
+quiet() { eval "$*"; }
+cd /sys/kernel/tracing
+
+# the tracers, and the number of functions that the kernel allows a trace on
+run "cat available_tracers"
+run "wc -l < available_filter_functions"
+
+# the calls of every function whose name starts with vfs_, with the task that made the call
+run "echo 'vfs_*' > set_ftrace_filter"
+run "echo function > current_tracer"
+run "dd if=/proc/uptime of=/dev/null bs=64 count=1 2>/dev/null"
+run "echo 0 > tracing_on"
+run "tail -n +13 trace"
+quiet "echo nop > current_tracer; echo > set_ftrace_filter; echo 1 > tracing_on"
+
+# the call tree below ksys_read, the kernel side of read(), for one read of /proc/uptime. dd uses read(); the
+# cat of BusyBox uses sendfile and would not show the function.
+run "echo ksys_read > set_graph_function"
+run "echo 0 > options/funcgraph-irqs"
+run "echo function_graph > current_tracer"
+run "dd if=/proc/uptime of=/dev/null bs=64 count=1 2>/dev/null"
+run "echo 0 > tracing_on"
+run "head -32 trace"
+quiet "echo nop > current_tracer; echo > set_graph_function; echo 1 > options/funcgraph-irqs; echo 1 > tracing_on"
+
+# the longest delay between the wake-up of a real-time task and the moment that it runs
+run "echo wakeup_rt > current_tracer"
+run "echo 0 > tracing_max_latency"
+run "cyclictest -q -m -i 1000 -l 2000 -p 80"
+run "echo 0 > tracing_on"
+run "cat tracing_max_latency"
+run "grep -v '^ =>' trace | sed -n '5p;19,20p'"
+run "grep -v '^ =>' trace | tail -n 5"
+quiet "echo nop > current_tracer; echo 1 > tracing_on"
+
+# the longest time with the interrupts off, while a file is written and removed
+run "echo irqsoff > current_tracer"
+run "echo 0 > tracing_max_latency"
+run "dd if=/dev/zero of=/tmp/blob bs=64k count=100 2>/dev/null; rm /tmp/blob"
+run "echo 0 > tracing_on"
+run "cat tracing_max_latency"
+run "sed -n '5p;7p;9,10p' trace"
+quiet "echo nop > current_tracer; echo 1 > tracing_on"
+cd /tmp
+
+# the program hot, first counted and then sampled. The virtual machine has no counters of the core, so perf
+# uses the software events task-clock and cpu-clock.
+run "perf stat -e task-clock,page-faults,context-switches hot"
+run "perf record -e cpu-clock -F 1000 -o perf.data hot"
+run "perf report -i perf.data --stdio --sort sym 2>&1 | sed -n '5,19p'"
+run "perf stat -e task-clock hot_fast 2>&1 | grep -E 'sum|task-clock'"
+echo DONE
+poweroff -f

@@ -1,0 +1,11 @@
+# Options on top of kernel.fragment and realtime/kernel-hrt.fragment for Chapter 13 of Volume 2: the tracers of ftrace
+# and the perf event subsystem, so that trace-cmd, perf and the files of tracefs have something to work with.
+CONFIG_HIGH_RES_TIMERS=y
+CONFIG_PERF_EVENTS=y
+CONFIG_FTRACE=y
+CONFIG_FUNCTION_TRACER=y
+CONFIG_FUNCTION_GRAPH_TRACER=y
+CONFIG_DYNAMIC_FTRACE=y
+CONFIG_SCHED_TRACER=y
+CONFIG_IRQSOFF_TRACER=y
+CONFIG_FRAME_POINTER=y
