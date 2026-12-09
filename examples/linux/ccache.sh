@@ -4,7 +4,8 @@
 # Usage: BUSYBOX_SRC=... examples/linux/ccache.sh
 set -eu
 : "${BUSYBOX_SRC:?set BUSYBOX_SRC to a configured BusyBox source tree}"
-export CCACHE_DIR=$(mktemp -d)
+CCACHE_DIR=$(mktemp -d)
+export CCACHE_DIR
 # BusyBox writes the time of the configuration into include/autoconf.h, so every build would differ from the last.
 export KCONFIG_NOTIMESTAMP=1
 trap 'rm -rf "$CCACHE_DIR"' EXIT

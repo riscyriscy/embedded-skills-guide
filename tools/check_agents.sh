@@ -8,6 +8,8 @@ cd "$(git rev-parse --show-toplevel)" || exit 1
 file=${1:-AGENTS.md}
 stages=$(sed -n 's/^# Usage: tools\/ci.sh stage \[stage \.\.\.\] *stages: //p' tools/ci.sh)
 bad=0 checked=0
+# The backticks are the text to match, not a command substitution.
+# shellcheck disable=SC2016
 while IFS= read -r span; do
     case $span in
         tools/ci.sh\ *)

@@ -13,8 +13,10 @@ run() {   # run <compiler>
     cmake --build "$dir" > "$dir.build.log" 2>&1
     grep -o 'warning: .*' "$dir.build.log" | sort > "$dir.warnings"
     local tests; tests=$(cd "$dir" && ctest 2>&1 | grep 'tests passed')
-    local text; text=$(size $(find "$dir" -maxdepth 1 -type f -perm -u+x -name 'test_*') | awk 'NR > 1 { sum += $1 } END { print sum }')
-    printf '%-7s %s, %s warnings, %s bytes of code in the test programs\n' "$cc" "$(echo "$tests" | sed 's/^ *//')" "$(wc -l < "$dir.warnings")" "$text"
+    local programs; mapfile -t programs < <(find "$dir" -maxdepth 1 -type f -perm -u+x -name 'test_*')
+    local text; text=$(size "${programs[@]}" | awk 'NR > 1 { sum += $1 } END { print sum }')
+    tests=${tests#"${tests%%[! ]*}"}   # without the leading spaces
+    printf '%-7s %s, %s warnings, %s bytes of code in the test programs\n' "$cc" "$tests" "$(wc -l < "$dir.warnings")" "$text"
 }
 run "$old"; run "$new"
 echo "warnings only in $new:"
