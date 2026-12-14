@@ -89,8 +89,8 @@ stage_meta() {
     describe=$(git describe --tags --always --dirty)
     commit=$(git rev-parse HEAD)
     subject=$(git log -1 --format=%s)
-    subject=${subject//\"/}    # no quotes or backslashes, so the JSON stays valid
-    subject=${subject//\\/}
+    subject=${subject//[\"\\]/}    # no quotes or backslashes, and
+    subject=${subject//[[:cntrl:]]/}   # no control characters, so the JSON stays valid
     printf '{"version": "%s", "commit": "%s", "subject": "%s", "time": "%s"}\n' \
         "$describe" "$commit" "$subject" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$reports/meta.json"
 }
