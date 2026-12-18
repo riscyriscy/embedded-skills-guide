@@ -1,0 +1,35 @@
+== Host build
+Project name: sensorfw
+Project version: 0.1.0
+C compiler for the host machine: cc (gcc 13.3.0 "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0")
+Build targets in project: 5
+[10/12] Compiling C object test_sensor.p/.._.._test_test_sensor.c.o
+[11/12] Linking target sensor_demo
+[12/12] Linking target test_sensor
+1/2 sensor_unit      OK              0.01s
+2/2 sensor_demo_runs OK              0.01s
+Ok:                 2   
+Fail:               0   
+
+== Cortex-M4 build
+C compiler for the host machine: arm-none-eabi-gcc (gcc 13.2.1 "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009")
+Host machine cpu family: arm
+Build targets in project: 6
+[13/14] Compiling C object test_sensor.p/.._.._test_test_sensor.c.o
+[14/14] Linking target test_sensor
+1/2 sensor_unit      OK              0.03s
+2/2 sensor_demo_runs OK              0.04s
+Ok:                 2   
+Fail:               0   
+
+== Sizes of the Meson and the CMake image
+   text	   data	    bss	    dec	    hex	filename
+    456	      0	      0	    456	    1c8	meson: sensor_demo
+   1668	      0	      4	   1672	    688	meson: test_sensor
+    456	      0	      0	    456	    1c8	cmake: app/sensor_demo
+   1668	      0	      4	   1672	    688	cmake: test/test_sensor
+
+== Files
+  46 meson.build
+  20 arm-none-eabi.ini
+  66 total

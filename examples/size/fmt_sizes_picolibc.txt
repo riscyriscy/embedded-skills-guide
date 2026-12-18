@@ -1,0 +1,9 @@
+variant                                      text  data   bss
+newlib-nano, hand-written conversion         1040    12   520
+newlib-nano, snprintf %d                     4853    92   536
+newlib-nano, snprintf %f, with float        21617   468   536
+picolibc, hand-written conversion             272    72  4136
+picolibc, snprintf %d                        7308    72  4136
+picolibc, snprintf %f                        8204    72  4136
+picolibc, snprintf %d, integer printf        1538    72  4136
+picolibc, snprintf %d, minimal printf        1098    72  4136
