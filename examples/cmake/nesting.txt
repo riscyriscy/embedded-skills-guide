@@ -1,0 +1,44 @@
+== A property of a target that is defined later
+$ cmake -S order -B build/order -G Ninja
+CMake Error at app/CMakeLists.txt:1 (get_target_property):
+  get_target_property() called with non-existent target "startup".
+
+
+-- linker script: 
+-- Configuring incomplete, errors occurred!
+
+$ cmake -S order -B build/order2 -G Ninja -DLIB_FIRST=ON
+-- linker script: ./order/lib/link.ld
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+
+== A name that nobody defined: bare, and with a namespace
+$ cmake -S typo -B build/bare -G Ninja -DTARGET_NAME=sensro && cmake --build build/bare
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+FAILED: app/app 
+/usr/bin/ld: cannot find -lsensro: No such file or directory
+collect2: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.
+
+$ cmake -S typo -B build/ns -G Ninja -DTARGET_NAME=fw::sensro
+-- Configuring done (0.1s)
+CMake Error at app/CMakeLists.txt:3 (target_link_libraries):
+  Target "app" links to:
+
+    fw::sensro
+
+  but the target was not found.  Possible reasons include:
+
+    * There is a typo in the target name.
+    * A find_package call is missing for an IMPORTED target.
+    * An ALIAS target is missing.
+
+
+
+-- Generating done (0.0s)
+CMake Generate step failed.  Build files cannot be regenerated correctly.
+
+$ cmake -S typo -B build/ok -G Ninja -DTARGET_NAME=fw::sensor && cmake --build build/ok
+[3/4] Linking C static library lib/libsensor.a
+[4/4] Linking C executable app/app

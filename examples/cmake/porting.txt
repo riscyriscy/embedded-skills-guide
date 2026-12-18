@@ -1,0 +1,60 @@
+== Step 1: what the Makefile builds
+$ make -B -n V=1 PLATFORM=m4 | grep -c " -c "
+8
+$ make -B -n V=1 PLATFORM=m4 | grep -c " -o build/make-m4/[a-z_]*$"
+2
+$ make -B -n V=1 PLATFORM=m4 | grep -o "[^ ]*\.a " | sort -u
+build/make-m4/libplatform.a 
+build/make-m4/libsensor.a 
+
+== Step 4: the comparison
+$ cd build
+$ arm-none-eabi-size make-m4/sensor_demo make-m4/test_sensor
+   text	   data	    bss	    dec	    hex	filename
+    456	      0	      0	    456	    1c8	make-m4/sensor_demo
+   1668	      0	      4	   1672	    688	make-m4/test_sensor
+$ arm-none-eabi-size m4-release/app/sensor_demo m4-release/test/test_sensor
+   text	   data	    bss	    dec	    hex	filename
+    456	      0	      0	    456	    1c8	m4-release/app/sensor_demo
+   1668	      0	      4	   1672	    688	m4-release/test/test_sensor
+$ cmp make-m4/sensor_demo m4-release/app/sensor_demo
+(no output: identical)
+$ cmp make-m4/test_sensor m4-release/test/test_sensor
+make-m4/test_sensor m4-release/test/test_sensor differ: char 4243, line 5
+$ diff <(arm-none-eabi-nm -n make-m4/test_sensor) <(arm-none-eabi-nm -n m4-release/test/test_sensor)
+5,10c5,10
+< 0000028c T ringbuf_init
+< 00000294 T ringbuf_push
+< 000002ba T ringbuf_count
+< 000002be T ringbuf_get
+< 000002de T stats_mean
+< 0000031a T filter_median3
+---
+> 0000028c T filter_median3
+> 0000030c T ringbuf_init
+> 00000314 T ringbuf_push
+> 0000033a T ringbuf_count
+> 0000033e T ringbuf_get
+> 0000035e T stats_mean
+$ make -B -n V=1 PLATFORM=m4 | grep -- "-o build/make-m4/test_sensor$" | grep -o "[^ ]*\.a"
+build/make-m4/libsensor.a
+build/make-m4/libplatform.a
+$ ninja -C build/m4-release -t commands test_sensor | tail -n 1 | grep -o "[^ ]*\.a"
+lib/filters/libfilters.a
+lib/libsensor.a
+platform/libplatform.a
+# options that only one of the two compile lines of lib/src/ringbuf.c holds
+only in make:   -Ilib/filters/include
+only in make:   -Iplatform/include
+only in cmake:  -ffile-prefix-map=build/m4-release=.
+
+== A flag in the style of the Makefile
+$ make PLATFORM=m4 EXTRA_CFLAGS=-DEXTRA_CHECKS=1 | grep -c " CC "
+8
+$ cmake --preset m4-release -DCMAKE_C_FLAGS_RELEASE="-Os -DNDEBUG -DEXTRA_CHECKS=1" > /dev/null
+$ cmake --build --preset m4-release | grep -c "Building C"
+8
+$ cmake --preset m4-release -DCMAKE_C_FLAGS=-DEXTRA_CHECKS=1 > /dev/null
+$ cmake --build --preset m4-release 2>&1 | grep -m 2 "Error"
+platform_semihost.s:33: Error: selected processor does not support `bkpt 0xAB' in ARM mode
+platform_semihost.s:41: Error: selected processor does not support `bkpt 0xAB' in ARM mode

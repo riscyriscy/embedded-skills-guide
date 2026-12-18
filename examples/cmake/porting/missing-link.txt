@@ -1,0 +1,10 @@
+$ sed -i "1a #include \"filter/median.h\"" lib/src/stats.c
+$ make 2>&1 | tail -4
+  AR    build/make-host/libplatform.a
+  LD    build/make-host/sensor_demo
+  CC    test/test_sensor.c
+  LD    build/make-host/test_sensor
+$ cmake --preset host && cmake --build build/host
+FAILED: lib/CMakeFiles/sensor.dir/src/stats.c.o 
+/tmp/w/hdrtest/lib/src/stats.c:2:10: fatal error: filter/median.h: No such file or directory
+ninja: build stopped: subcommand failed.

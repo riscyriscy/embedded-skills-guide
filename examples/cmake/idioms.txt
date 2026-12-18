@@ -1,0 +1,32 @@
+$ make V=1 | grep -v "^echo "
+cc -DRINGBUF_CAPACITY=16u -Ilib/include -Ilib/filters/include -Iplatform/include -g   -Wall -Wextra 
+d=$(git describe --tags --always --dirty 2>/dev/null || echo no-git); \
+    sed -e 's/@PROJECT_VERSION@/0.1.0/' -e "s/@GIT_DESCRIBE@/$d/" lib/src/version.c.in > build/make-
+    cmp -s build/make-host/version.c.tmp build/make-host/version.c && rm build/make-host/version.c.t
+rm -f build/make-host/libsensor.a && ar rcs build/make-host/libsensor.a build/make-host/obj/lib/src/
+cc  build/make-host/obj/app/main.o build/make-host/libsensor.a build/make-host/libplatform.a -o buil
+cc  build/make-host/obj/test/test_sensor.o build/make-host/libsensor.a build/make-host/libplatform.a
+
+$ cmake --build --preset host -v
+Change Dir: 'build/host'
+
+Run Build Command(s): /usr/bin/ninja -v
+[1/6] cd build/host/lib && /usr/bin/cmake -DSRC=lib/src/version.c.in -DDST=build/host/lib/version.c 
+[2/5] /usr/bin/cc -DRINGBUF_CAPACITY=16u -Ilib/include -g -Wall -Wextra -Wshadow -Wconversion -MD -M
+[3/5] : && /usr/bin/cmake -E rm -f lib/libsensor.a && /usr/bin/ar qc lib/libsensor.a  lib/CMakeFiles
+[4/5] : && /usr/bin/cc -g -Wl,-Map=build/host/test/test_sensor.map test/CMakeFiles/test_sensor.dir/t
+[5/5] : && /usr/bin/cc -g -Wl,-Map=build/host/app/sensor_demo.map app/CMakeFiles/sensor_demo.dir/mai
+
+
+== A changed flag
+$ make EXTRA_CFLAGS=-DEXTRA_CHECKS=1 | grep -c " CC "
+7
+$ cmake --preset host -DCMAKE_C_FLAGS=-DEXTRA_CHECKS=1 > /dev/null
+$ cmake --build --preset host | grep -c "Building C"
+7
+
+== Clean and dependency files
+$ ninja -C build/host -t commands lib/libsensor.a | sed -n 2p | grep -o -- "-MD -MT [^ ]* -MF [^ ]*"
+-MD -MT lib/CMakeFiles/sensor.dir/src/ringbuf.c.o -MF lib/CMakeFiles/sensor.dir/src/ringbuf.c.o.d
+$ cmake --build --preset host --target clean | tail -n 1
+Cleaning... 13 files.
