@@ -1,6 +1,6 @@
 FROM ubuntu:24.04
 
-# Every package is pinned to an exact version, so the image builds the same tools next year.
+# The build tools are pinned. gcc, make and ca-certificates follow the distribution.
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \
         cmake=3.28.3-1build7 \

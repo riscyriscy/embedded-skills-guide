@@ -5,7 +5,7 @@
 #include "print.h"
 
 /* A register that is seen as a whole word and as named fields. The anonymous struct is C11.
-   The order of the bit fields is chosen by the compiler, so the assertion below checks it. */
+   The order of the bit fields is chosen by the compiler. The assertion below checks only the size. */
 typedef union {
     uint32_t word;
     struct {

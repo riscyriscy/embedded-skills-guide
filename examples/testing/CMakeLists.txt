@@ -78,7 +78,7 @@ function(add_unity_test name)
     endif()
     firmware_finish(${name})
     add_test(NAME ${name} COMMAND ${name})
-    # A test that hangs must not block the run for ever. The default of CTest is 25 minutes.
+    # A test that hangs must not block the run for ever. CTest alone allows it days.
     set_tests_properties(${name} PROPERTIES TIMEOUT 30)
 endfunction()
 
