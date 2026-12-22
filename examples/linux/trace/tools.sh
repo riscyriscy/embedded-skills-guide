@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the programs of the runs of Chapter 13 of Volume 2 for arm64, all static: perf, cyclictest and the two
+# Builds the programs of the runs of Chapter 14 of Volume 2 for arm64, all static: perf, cyclictest and the two
 # versions of examples/size/hot.c. The sources of zlib, elfutils, rt-tests, numactl and the kernel (perf is part of
 # the kernel tree, and its version should be that of the kernel that runs it) are not part of the project.
 # perf needs libelf to turn an address into a function name; without it perf report prints raw addresses.

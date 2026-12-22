@@ -1,6 +1,6 @@
 #!/bin/bash
 # Times a clean build of BusyBox three ways: without ccache, with an empty cache, and with a warm cache after
-# make clean. It then compares the executables. Chapter 8 of Volume 2. BusyBox is configured by build.sh.
+# make clean. It then compares the executables. Chapter 9 of Volume 2. BusyBox is configured by build.sh.
 # Usage: BUSYBOX_SRC=... examples/linux/ccache.sh
 set -eu
 : "${BUSYBOX_SRC:?set BUSYBOX_SRC to a configured BusyBox source tree}"

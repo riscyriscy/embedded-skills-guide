@@ -8,7 +8,7 @@ test=${1:-1}
 here=examples/security
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 common=(-mcpu=cortex-m33 -mthumb -O1 -Wall -Wextra -Iplatform/include -fno-tree-loop-distribute-patterns
-        -ffunction-sections -fdata-sections --specs=nano.specs -nostartfiles -Wl,--gc-sections)
+        -ffunction-sections -fdata-sections --specs=nano.specs -nostartfiles "-Wl,--gc-sections")
 arm-none-eabi-gcc "${common[@]}" -mcmse -T"$here/tz_secure.ld" -Wl,--section-start=.gnu.sgstubs=0x1003F000 \
     -Wl,--cmse-implib -Wl,--out-implib="$work/veneers.o" \
     "$here/startup_tz.c" platform/arm-m4/platform_semihost.c "$here/tz_secure.c" "$here/secure_entry.c" -o "$work/secure.elf"

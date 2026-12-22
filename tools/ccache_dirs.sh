@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds the FreeRTOS examples in two different directories with one ccache, and compares the hits and the
 # executables. The toolchain file maps the build directory to "." with -ffile-prefix-map, so the second
-# build does not depend on where the first one ran. Chapter 8 of Volume 2. Run it from the root of the repository.
+# build does not depend on where the first one ran. Chapter 9 of Volume 2. Run it from the root of the repository.
 set -eu
 CCACHE_DIR=$(mktemp -d)
 export CCACHE_DIR

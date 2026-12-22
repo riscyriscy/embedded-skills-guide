@@ -1,5 +1,5 @@
 #!/bin/busybox sh
-# First stage for the tracing and profiling runs of Chapter 13 of Volume 2: mount the pseudo file systems, use
+# First stage for the tracing and profiling runs of Chapter 14 of Volume 2: mount the pseudo file systems, use
 # ftrace on the kernel, run cyclictest under the latency tracers, profile the program hot with perf, and power
 # off. The program prints each command after the prompt, as a shell session would. The commands that restore
 # the state of the tracer between the runs are not printed.

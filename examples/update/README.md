@@ -1,6 +1,6 @@
 # examples/update
 
-Programs for Chapter 11 of Volume 2.
+Programs for Chapter 12 of Volume 2.
 
 | File | Purpose |
 |---|---|

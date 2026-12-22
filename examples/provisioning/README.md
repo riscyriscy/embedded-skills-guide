@@ -1,6 +1,6 @@
 # examples/provisioning
 
-Programs for Chapter 11 of Volume 2. They run under QEMU (machine mps2-an386) and need `openssl` and Python 3.
+Programs for Chapter 12 of Volume 2. They run under QEMU (machine mps2-an386) and need `openssl` and Python 3.
 
 | File | Purpose |
 |---|---|

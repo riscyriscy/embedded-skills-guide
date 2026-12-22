@@ -1,0 +1,15 @@
+id,text,value,how,design
+REQ-001,The node samples the sensor at 1000 Hz and loses no sample while it runs,1000 Hz and 0 lost,analysis and test,DMA slots and sampler
+REQ-002,A frame of 100 samples leaves the node every 100 ms,100 ms plus or minus 5 ms,test,process and link_tx
+REQ-003,An unacknowledged frame is sent again after 30 ms up to 3 times and then the link is down,30 ms and 3 resends,test,link machine
+REQ-004,While the link is down the node keeps the newest 6 frames and reports how many it dropped,6 frames,test,frame pool and link machine
+REQ-005,The node answers a STATUS request,within 20 ms,test,link_rx and supervisor
+REQ-006,The erase of a flash sector does not lose a sample,40 ms at most,analysis and test,DMA slots and storage
+REQ-007,The heater is off when the element passes its limit,75 C and 100 ms,test,heater and supervisor
+REQ-008,A rejected or interrupted update leaves the running image in use,no change of image,test,supervisor and storage
+REQ-009,A stalled task causes a reset,within 1000 ms,test,supervisor and watchdog
+REQ-010,After 3 watchdog resets in 60 s the node enters safe mode and answers STATUS and accepts an update,3 resets in 60 s,test,boot decision and supervisor
+REQ-011,The first frame leaves the node after power on,within 2 s,test,boot and supervisor
+REQ-012,The application uses at most 75 percent of its flash slot and of the RAM,75 percent,analysis,budget file
+REQ-013,The bootloader starts an image only when its signature verifies,every image,test,bootloader
+REQ-014,The first STATUS reply after a reset gives the reset reason and the last error code,every reset,test,boot record and supervisor

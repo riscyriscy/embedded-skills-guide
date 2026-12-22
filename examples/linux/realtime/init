@@ -1,5 +1,5 @@
 #!/bin/busybox sh
-# First stage for the latency test of Chapter 5 of Volume 2: mount the pseudo file systems, run cyclictest on an
+# First stage for the latency test of Chapter 14 of Volume 2: mount the pseudo file systems, run cyclictest on an
 # idle system and then under load, and power off. The program prints each command after the prompt, as a shell
 # session would.
 /bin/busybox --install -s /bin

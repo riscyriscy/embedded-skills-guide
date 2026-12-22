@@ -1,6 +1,6 @@
 # examples/linux, trace-cmd in an x86-64 guest
 
-Scripts for the section on trace-cmd in Chapter 13 of Volume 2. The arm64 image of `trace/` has no trace-cmd, so these scripts build a separate x86-64 Ubuntu guest.
+Scripts for the section on trace-cmd in Chapter 14 of Volume 2. The arm64 image of `trace/` has no trace-cmd, so these scripts build a separate x86-64 Ubuntu guest.
 
 | File | Purpose |
 |---|---|

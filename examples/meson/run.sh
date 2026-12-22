@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds sensorfw with Meson for the host and for the Cortex-M4, runs the tests and compares sizes with CMake.
 set -u
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit 1
 rm -rf build build-m4
 echo '== Host build'
 CC=cc meson setup build 2>&1 | grep -E 'Project name|Project version|C compiler|Build targets'

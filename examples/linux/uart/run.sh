@@ -1,5 +1,5 @@
 #!/bin/sh
-# Chapter 5 of Volume 2: the serial port of a program on a pseudo terminal pair. socat makes
+# Chapter 6 of Volume 2: the serial port of a program on a pseudo terminal pair. socat makes
 # two linked ports, uart_frames reads one, and printf writes to the other. On a board the
 # same program opens /dev/ttyS1 or /dev/ttyAMA1 instead.
 set -eu

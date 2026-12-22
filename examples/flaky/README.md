@@ -1,6 +1,6 @@
 # examples/flaky
 
-A test that fails in some runs and passes in the others, for Chapter 8 of Volume 2. It needs CMake, Ninja and a C compiler.
+A test that fails in some runs and passes in the others, for Chapter 9 of Volume 2. It needs CMake, Ninja and a C compiler.
 
 | File | Purpose |
 |---|---|

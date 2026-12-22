@@ -1,0 +1,31 @@
+group,component,flash_budget,flash_measured,ram_budget,ram_measured,note
+kernel,FreeRTOS kernel and port,12288,,0,,
+kernel,task control blocks (9 x 80),0,,720,,sizeof(StaticTask_t) is 80 with the project configuration
+kernel,queues (5 x 72),0,,360,,sizeof(StaticQueue_t) is 72
+kernel,queue storage,0,,312,,events 16 x 8; tx 6 x 4; free 6 x 4; log 8 x 16; flash 2 x 4
+kernel,software timers (2 x 40),0,,80,,probe timer and heater timeout
+kernel,UART receive stream buffer,0,,292,,36 for the control block and 256 for the bytes
+stacks,sampler,0,,384,,
+stacks,process,0,,1024,,
+stacks,link_tx,0,,512,,
+stacks,link_rx,0,,768,,command parser and CRC
+stacks,heater,0,,384,,
+stacks,storage,0,,1024,,flash driver and log formatting
+stacks,supervisor,0,,640,,
+stacks,idle,0,,256,,
+stacks,timer service,0,,512,,
+stacks,main stack for interrupts,0,,1024,,
+drivers,"SPI, UART, DMA, ADC, PWM, watchdog and flash drivers",24576,,0,,
+library,"sensor library: ring buffer, statistics, median",512,270,40,,one ring buffer of 16 samples
+codec,frame codec and CRC-16,2048,,0,,
+link,link tasks and command parser,6144,,0,,
+supervisor,supervisor and the state machines,6144,,0,,
+heater,heater control and cut-off,3072,,0,,
+storage,"log, slot manager and update writer",10240,,0,,
+runtime,C library subset,4096,,0,,no printf in the product
+buffers,DMA slots (4 x 40),0,,160,,four slots after the stall analysis
+buffers,frame pool (6 x 224),0,,1344,,
+buffers,update chunk buffer,0,,1088,,1 KiB of data and 64 bytes of header
+buffers,log kept in RAM for degraded mode,0,,512,,
+buffers,boot record in RAM that start-up keeps,0,,16,,
+buffers,globals and driver state,0,,384,,

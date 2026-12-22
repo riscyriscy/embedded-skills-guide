@@ -1,5 +1,5 @@
 #!/bin/sh
-# Chapter 5 of Volume 2: the Buildroot configuration workflow, end to end, with the external
+# Chapter 6 of Volume 2: the Buildroot configuration workflow, end to end, with the external
 # tree in ./external. Usage: examples/buildroot/workflow.sh /path/to/buildroot
 # The package gpio-line is built as a host package, so that every stage of a package build
 # (sync, configure, build, install) runs without a cross toolchain download.

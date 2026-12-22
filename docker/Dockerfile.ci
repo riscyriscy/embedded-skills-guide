@@ -19,6 +19,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN python3 -m venv /opt/gcovr && /opt/gcovr/bin/pip install --no-cache-dir gcovr==8.8 \
     && ln -s /opt/gcovr/bin/gcovr /usr/local/bin/gcovr
 
-# uv at the version of Chapter 10 of Volume 2 sends the reports to the dashboard, in its own virtual environment.
+# uv at a pinned version sends the reports to the dashboard, in a virtual environment of its own.
 RUN python3 -m venv /opt/uv && /opt/uv/bin/pip install --no-cache-dir uv==0.11.32 \
     && ln -s /opt/uv/bin/uv /usr/local/bin/uv

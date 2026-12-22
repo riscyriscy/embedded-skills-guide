@@ -1,6 +1,6 @@
 #!/bin/bash
 # Runs as init in the guest of tracecmd-guest.sh. Mounts the file systems that the tools need, runs the three
-# trace-cmd sessions of Chapter 13 of Volume 2 on a small workload, and powers the machine off through the magic SysRq trigger, because the minimal system has no poweroff command.
+# trace-cmd sessions of Chapter 14 of Volume 2 on a small workload, and powers the machine off through the magic SysRq trigger, because the minimal system has no poweroff command.
 mount -t proc proc /proc
 mount -t sysfs sys /sys 2>/dev/null
 mount -t devtmpfs dev /dev 2>/dev/null

@@ -48,6 +48,21 @@ static void work_handler(struct k_work *work)
 	k_sem_give(&done);
 }
 
+/* The thread that the semaphore wakes. It is blocked in k_sem_take when the interrupt arrives. */
+static void waiter(void *a, void *b, void *c)
+{
+	ARG_UNUSED(a);
+	ARG_UNUSED(b);
+	ARG_UNUSED(c);
+	for (;;) {
+		(void)k_sem_take(&wake, K_FOREVER);
+		spent = since_stamp();
+		k_sem_give(&done);
+	}
+}
+
+K_THREAD_DEFINE(waiter_thread, 1024, waiter, NULL, NULL, NULL, 5, 0, 0);
+
 static void measure(const char *name, uint32_t which)
 {
 	uint32_t least = 0xFFFFFFFFu, greatest = 0;
@@ -55,12 +70,7 @@ static void measure(const char *name, uint32_t which)
 	for (int i = 0; i < RUNS; i++) {
 		k_msleep(3);
 		NVIC_SetPendingIRQ(DEVICE_IRQ);
-		if (which == BY_SEMAPHORE) {
-			(void)k_sem_take(&wake, K_FOREVER);
-			spent = since_stamp();
-		} else {
-			(void)k_sem_take(&done, K_FOREVER);
-		}
+		(void)k_sem_take(&done, K_FOREVER);
 		least = MIN(least, spent);
 		greatest = MAX(greatest, spent);
 	}
@@ -113,9 +123,12 @@ int main(void)
 	k_work_queue_start(&own_queue, own_stack, K_THREAD_STACK_SIZEOF(own_stack), 5,
 			   NULL);
 
+	/* Below the three receiving threads, so that each one is blocked and takes over from here. */
+	k_thread_priority_set(k_current_get(), 10);
 	measure("semaphore and k_sem_take", BY_SEMAPHORE);
 	measure("k_work_submit, system work queue", BY_SYSTEM_QUEUE);
 	measure("k_work_submit_to_queue, own queue", BY_OWN_QUEUE);
+	k_thread_priority_set(k_current_get(), 0);
 
 	k_sleep(K_MSEC(1100 - (int32_t)k_uptime_get_32()));
 	uint32_t item = 7;

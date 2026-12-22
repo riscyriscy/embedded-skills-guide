@@ -1,6 +1,6 @@
 # Tracing and profiling a Linux image
 
-Chapter 13 of Volume 2 runs ftrace, perf and cyclictest in the QEMU machine `virt` (arm64).
+Chapter 14 of Volume 2 runs ftrace, perf and cyclictest in the QEMU machine `virt` (arm64).
 
 | File | Purpose |
 |------|---------|

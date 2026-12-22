@@ -1,5 +1,5 @@
 #!/bin/sh
-# The first process of the initramfs of Chapter 5 of Volume 2. It prints what the device tree
+# The first process of the initramfs of Chapter 6 of Volume 2. It prints what the device tree
 # gave the kernel, with each command after a "# " line, and then switches the machine off.
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys

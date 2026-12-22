@@ -1,6 +1,6 @@
 # examples/debug
 
-Programs and gdb command files for Chapter 9 of Volume 2.
+Programs and gdb command files for Chapter 10 of Volume 2.
 
 | File | Purpose |
 |---|---|
@@ -10,7 +10,7 @@ Programs and gdb command files for Chapter 9 of Volume 2.
 | `fault_startup.c` | start-up code with a fault handler that saves the stacked registers |
 | `cmfault.py` | gdb command that decodes the fault status registers from the saved copy |
 | `fault.gdb` | the gdb session for tools/debug_qemu.sh |
-| `rtt_lite.h`, `rtt_lite.c`, `rtt_demo.c` | a channel in the style of SEGGER RTT: a control block and a ring buffer in RAM that the program fills (Chapter 13) |
+| `rtt_lite.h`, `rtt_lite.c`, `rtt_demo.c` | a channel in the style of SEGGER RTT: a control block and a ring buffer in RAM that the program fills (Chapter 14) |
 | `rtt_read.py`, `rtt.gdb`, `rtt.sh` | the host side as a gdb script, and the script that builds the demo for the Cortex-M4, runs it in QEMU and reads the channel through the gdb stub |
 
 Build the Cortex-M4 image and start the session:

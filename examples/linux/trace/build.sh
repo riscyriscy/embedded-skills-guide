@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the kernel for the runs of Chapter 13 of Volume 2: the options of kernel.fragment of the image, the
+# Builds the kernel for the runs of Chapter 14 of Volume 2: the options of kernel.fragment of the image, the
 # timers of realtime/kernel-hrt.fragment, and the options of kernel-trace.fragment in this directory.
 # Usage: LINUX_SRC=... examples/linux/trace/build.sh [output directory]
 set -eu

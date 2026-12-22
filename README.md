@@ -1,6 +1,6 @@
 # sensorfw: companion code for the Embedded Skills Guide
 
-Source code of the running project of "Embedded Skills Guide" (C. Paul Gordon, Embedded Think, November 2026), published as two volumes: Volume 1, Tools, Build and Test (Chapters 1 to 19), and Volume 2, RTOS, Linux and Release (Chapters 1 to 16). Each volume numbers its chapters from 1, so a chapter in the listings and comments of this repository always names its volume, as in Chapter 2 of Volume 2.
+Source code of the running project of "Embedded Skills Guide" (C. Paul Gordon, Embedded Think, November 2026), published as two volumes: Volume 1, Tools, Build and Test (Chapters 1 to 19), and Volume 2, RTOS, Linux and Release (Chapters 1 to 17). Each volume numbers its chapters from 1, so a chapter in the listings and comments of this repository always names its volume, as in Chapter 2 of Volume 2.
 Every chapter of the book builds, tests, formats, debugs or ships this project, and every listing in the book
 comes from this repository.
 

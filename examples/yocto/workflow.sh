@@ -1,5 +1,5 @@
 #!/bin/bash
-# Chapter 5 of Volume 2: a Yocto layer with one recipe, from `bitbake-layers create-layer`
+# Chapter 6 of Volume 2: a Yocto layer with one recipe, from `bitbake-layers create-layer`
 # to the variables that BitBake resolves for the recipe. Run it as a normal user, not root.
 # Usage: examples/yocto/workflow.sh /path/to/poky
 set -eu

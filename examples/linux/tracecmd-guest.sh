@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds an x86-64 Ubuntu guest with a kernel that has ftrace, and trace-cmd, to run the commands of the
-# section on trace-cmd in Chapter 13 of Volume 2. The arm64 image of trace/ has no trace-cmd.
+# section on trace-cmd in Chapter 14 of Volume 2. The arm64 image of trace/ has no trace-cmd.
 # Needs root, debootstrap, mke2fs and the Ubuntu archive. Usage: sudo examples/linux/tracecmd-guest.sh <directory>
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
