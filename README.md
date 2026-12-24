@@ -57,9 +57,9 @@ ctest --test-dir build/testing-cpp
 ## Third-party code
 
 `examples/freertos/FreeRTOS-Kernel/` holds the files of FreeRTOS-Kernel V11.3.3 that the examples build, under the
-MIT licence of that project (`LICENSE.md` in the same directory). `examples/testing/unity/` holds the Unity test
-framework under its MIT licence (`LICENSE.txt`). Everything else is under the licence in `LICENSE`.
+MIT license of that project (`LICENSE.md` in the same directory). `examples/testing/unity/` holds the Unity test
+framework under its MIT license (`LICENSE.txt`). Everything else is under the license in `LICENSE`.
 
-## Licence
+## License
 
 MIT. See `LICENSE`.

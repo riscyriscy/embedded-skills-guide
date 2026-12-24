@@ -7,7 +7,7 @@
 #include "adc.h"
 #include "sampler.h"
 
-/* The mock has no behaviour of its own. Each call takes the values that the test queued with
+/* The mock has no behavior of its own. Each call takes the values that the test queued with
    will_return, in order, and the test fails when the queue is not used up. */
 bool adc_read(uint16_t *raw)
 {

@@ -76,7 +76,10 @@ make_release() {
     tools/sbom.py "$out/$name.bin" "$elf.map" "$version" "$out/sbom.json"
 
     # The list of hashes is signed. A download is checked against the list, the list against the signature.
-    (cd "$out" && sha256sum -- * > SHA256SUMS)
+    # The list names the files that the release publishes and no other, so that the check of a download
+    # passes. The files with the symbols stay with us and have a list of their own.
+    (cd "$out" && sha256sum -- "$name.bin" "$name.signed.bin" manifest.json sbom.json > SHA256SUMS)
+    (cd "$out" && sha256sum -- "$name.debug.elf" "$name.map" > symbols.sha256)
     openssl dgst -sha256 -sign "$SIGN_KEY" -out "$out/SHA256SUMS.sig" "$out/SHA256SUMS"
     local files=("$out"/*)
     echo "release $tag: ${#files[@]} files in $out"

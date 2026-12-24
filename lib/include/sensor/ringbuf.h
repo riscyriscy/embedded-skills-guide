@@ -27,7 +27,7 @@ typedef struct {
 
 /**
  * @brief Empties the buffer.
- * @param rb Buffer to initialise. Must not be NULL.
+ * @param rb Buffer to initialize. Must not be NULL.
  */
 void ringbuf_init(ringbuf_t *rb);
 

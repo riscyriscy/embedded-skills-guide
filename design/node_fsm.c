@@ -338,8 +338,9 @@ static void wire(const char *src, const char *dst, const char *text)
 enum { R_POWER, R_WATCHDOG, R_UPDATE };
 enum { LOOP_WINDOW_MS = 60000, LOOP_LIMIT = 3 };
 typedef struct {
-    int wdg_count;
-    int window_start_ms;
+    int wdg_count;          /* watchdog resets in the last LOOP_WINDOW_MS */
+    int kept;               /* entries of at_ms in use */
+    int at_ms[LOOP_LIMIT];  /* times of the last watchdog resets, newest first */
 } boot_rec_t;
 
 /* The record lives in RAM that start-up does not clear, and the time comes from the RTC, which a
@@ -347,13 +348,19 @@ typedef struct {
 static int boot_decide(boot_rec_t *b, int reason, int now_ms, int log_ok)
 {
     if (reason == R_WATCHDOG) {
-        if (b->wdg_count == 0 || now_ms - b->window_start_ms > LOOP_WINDOW_MS) {
-            b->window_start_ms = now_ms;
-            b->wdg_count = 0;
+        for (int i = LOOP_LIMIT - 1; i > 0; i--) {
+            b->at_ms[i] = b->at_ms[i - 1];
         }
-        b->wdg_count++;
+        b->at_ms[0] = now_ms;
+        if (b->kept < LOOP_LIMIT) {
+            b->kept++;
+        }
     } else {
-        b->wdg_count = 0;
+        b->kept = 0;
+    }
+    b->wdg_count = 0;
+    for (int i = 0; i < b->kept; i++) {
+        b->wdg_count += now_ms - b->at_ms[i] <= LOOP_WINDOW_MS;
     }
     if (b->wdg_count >= LOOP_LIMIT) {
         return E_BOOT_LOOP;
@@ -432,7 +439,7 @@ static void phase(const char *title)
 
 static void scenario_day(void)
 {
-    boot_rec_t b = {0, 0};
+    boot_rec_t b = {0};
 
     phase("Start");
     power_up(0, &b, R_POWER, 1, "self-test passed, log good");
@@ -453,7 +460,7 @@ static void scenario_day(void)
 
 static void scenario_ops(void)
 {
-    boot_rec_t b = {0, 0};
+    boot_rec_t b = {0};
 
     power_up(0, &b, R_POWER, 1, "self-test passed, log good");
     phase("Weekly maintenance: heat the sensor element");
@@ -477,7 +484,7 @@ static void scenario_ops(void)
 
 static void scenario_bad(void)
 {
-    boot_rec_t b = {0, 0};
+    boot_rec_t b = {0};
 
     power_up(0, &b, R_POWER, 1, "self-test passed, log good");
     phase("A lost ACK");
@@ -571,7 +578,7 @@ static int worst_reset_delay(void)
 
 static void scenario_verybad(void)
 {
-    boot_rec_t b = {0, 0};
+    boot_rec_t b = {0};
     int t = 0;
 
     power_up(0, &b, R_POWER, 1, "self-test passed, log good");

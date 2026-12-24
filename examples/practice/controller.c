@@ -2,7 +2,7 @@
 
 #include <stddef.h>
 
-/* The whole behaviour in one table: row = state, column = event, value = next state. */
+/* The whole behavior in one table: row = state, column = event, value = next state. */
 static const uint8_t next_state[CTL_STATE_COUNT][CTL_EVENT_COUNT] = {
     [CTL_IDLE]     = {[EV_START] = CTL_WARMUP},
     [CTL_WARMUP]   = {[EV_READY] = CTL_SAMPLING, [EV_STOP] = CTL_IDLE},

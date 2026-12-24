@@ -1,4 +1,5 @@
 #include <pthread.h>
+#include <stdatomic.h>
 #include <stdio.h>
 
 #include "sensor/ringbuf.h"
@@ -10,7 +11,7 @@
 #define ROUNDS 20000
 
 static ringbuf_t window;
-static volatile int done;
+static atomic_int done; /* written by one thread and read by two */
 #ifdef USE_LOCK
 static pthread_rwlock_t window_lock = PTHREAD_RWLOCK_INITIALIZER;
 #endif
@@ -30,14 +31,14 @@ static void *writer(void *arg)
         pthread_rwlock_unlock(&window_lock);
 #endif
     }
-    done = 1;
+    atomic_store(&done, 1);
     return NULL;
 }
 
 static void *reader(void *arg)
 {
     unsigned *count = arg;
-    while (!done) {
+    while (!atomic_load(&done)) {
 #ifdef USE_LOCK
         pthread_rwlock_rdlock(&window_lock);
 #endif

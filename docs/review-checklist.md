@@ -2,7 +2,7 @@
 
 Every item is a check that a reviewer can answer from the diff, the test output or the map file.
 
-## Behaviour
+## Behavior
 
 - [ ] The change has a test, or the description says why it cannot have one.
 - [ ] Every new path that can fail returns or reports the failure, and the caller handles it.
@@ -31,6 +31,6 @@ Every item is a check that a reviewer can answer from the diff, the test output 
 
 ## A change written with an assistant
 
-- [ ] No test was changed in the same commit to agree with new behaviour, unless the description says why.
+- [ ] No test was changed in the same commit to agree with new behavior, unless the description says why.
 - [ ] No limit, gate, warning option or suppression was changed to make a stage pass.
 - [ ] Every register, API call and number that came from the assistant is in the manual, the headers or the datasheet of the part.

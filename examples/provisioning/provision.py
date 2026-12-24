@@ -35,6 +35,11 @@ def parse_mac(text):
     return octets
 
 
+def mac_text(octets):
+    """One spelling for one address, whatever the case of the letters that were typed."""
+    return ":".join(f"{b:02x}" for b in octets)
+
+
 def build(serial, mac, hw_rev, offset, gain_ppm, key):
     if len(serial) > 15:
         sys.exit("provision.py: the serial number is longer than 15 characters")
@@ -61,8 +66,10 @@ def make(args):
     mac = parse_mac(args.mac)
     key = key_id(args.pubkey)
     rows = read_log(args.log)
-    for field, value in (("serial", args.serial), ("mac", args.mac), ("key_id", key.hex())):
-        if any(row[field] == value for row in rows):
+    taken = {(field, row[field]) for row in rows for field in ("serial", "key_id")}
+    taken |= {("mac", mac_text(parse_mac(row["mac"]))) for row in rows}
+    for field, value in (("serial", args.serial), ("mac", mac_text(mac)), ("key_id", key.hex())):
+        if (field, value) in taken:
             sys.exit(f"provision.py: {field} {value} is already in {args.log}")
     blob = build(args.serial, mac, args.hw_rev, args.offset, args.gain, key)
     with open(args.out, "wb") as f:
@@ -73,7 +80,7 @@ def make(args):
         if new:
             writer.writeheader()
         today = datetime.datetime.now(tz=datetime.UTC).date().isoformat()
-        writer.writerow({"date": today, "serial": args.serial, "mac": args.mac, "key_id": key.hex(),
+        writer.writerow({"date": today, "serial": args.serial, "mac": mac_text(mac), "key_id": key.hex(),
                          "hw_rev": args.hw_rev, "image": args.image})
     crc = struct.unpack("<I", blob[-4:])[0]
     print(f"{args.out}: {len(blob)} bytes, crc32 {crc:08x}")
@@ -82,9 +89,8 @@ def make(args):
 def show(args):
     with open(args.record, "rb") as f:
         ok, serial, mac, hw_rev, offset, gain_ppm, key = unpack(f.read())
-    address = ":".join(f"{b:02x}" for b in mac)
     state = "valid" if ok else "INVALID"
-    print(f"{serial}  mac {address}  rev {hw_rev}  offset {offset}  gain {gain_ppm} ppm  "
+    print(f"{serial}  mac {mac_text(mac)}  rev {hw_rev}  offset {offset}  gain {gain_ppm} ppm  "
           f"key {key.hex()}  {state}")
     sys.exit(0 if ok else 1)
 

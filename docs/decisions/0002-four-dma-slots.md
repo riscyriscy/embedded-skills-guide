@@ -13,8 +13,9 @@ loses no sample: 19.7 ms for 2 slots, 39.7 ms for 3 and 59.7 ms for 4.
 ## Decision
 
 Four slots of 20 samples, 160 bytes of RAM. The sampler reads a free-running slot counter as
-well as the slot-full notification, so that a lost slot is seen and reported to the
-supervisor as a fault.
+well as the slot-full notification and compares it with the number of slots that it has
+copied. A difference of more than three, one less than the number of slots, means that the
+DMA has overwritten a slot before the copy, which is reported to the supervisor as a fault.
 
 ## Consequences
 

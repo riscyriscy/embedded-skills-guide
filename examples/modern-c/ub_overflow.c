@@ -2,7 +2,7 @@
 
 #include "print.h"
 
-/* The programmer wants to know whether x + 1 wraps around. Signed overflow is undefined behaviour,
+/* The programmer wants to know whether x + 1 wraps around. Signed overflow is undefined behavior,
    so the compiler may assume that it never happens and that x + 1 is always larger than x. */
 __attribute__((noinline)) static int wraps(int x)
 {

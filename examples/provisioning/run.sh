@@ -1,6 +1,6 @@
 #!/bin/bash
-# Builds one image and runs it as three units: an erased one, two that the factory has written, and a
-# record with one damaged byte. Usage: examples/provisioning/run.sh [work directory]
+# Builds one image and runs it with four records: an erased one, two that the factory has written and
+# one with a damaged byte. Usage: examples/provisioning/run.sh [work directory]
 set -eu
 root=$(git rev-parse --show-toplevel)
 here=$root/examples/provisioning

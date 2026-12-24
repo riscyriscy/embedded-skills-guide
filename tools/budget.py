@@ -46,12 +46,12 @@ def main(argv):
     width = max(len(k) for k in groups) + 2
     print(f"{'':{width}}{'flash budget':>13}{'measured':>10}{'RAM budget':>12}{'measured':>10}")
     for key, (fb, fm, rb, rm, n) in groups.items():
-        print(f"{key:{width}}{fb:>13}{fm if fm else '':>10}{rb:>12}{rm if rm else '':>10}")
+        print(f"{key:{width}}{fb:>13}{fm:>10}{rb:>12}{rm:>10}")
     fb = sum(g[0] for g in groups.values())
     rb = sum(g[2] for g in groups.values())
     fm = sum(g[1] for g in groups.values())
     rm = sum(g[3] for g in groups.values())
-    print(f"{'total':{width}}{fb:>13}{fm if fm else '':>10}{rb:>12}{rm if rm else '':>10}")
+    print(f"{'total':{width}}{fb:>13}{fm:>10}{rb:>12}{rm:>10}")
     keep = 1 - args.margin / 100
     for name, used, limit in (("flash", fb, args.flash), ("RAM", rb, args.ram)):
         allowed = int(limit * keep)

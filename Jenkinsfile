@@ -20,7 +20,16 @@ pipeline {
             steps {
                 checkout scmGit(branches: scm.branches, userRemoteConfigs: scm.userRemoteConfigs,
                                 extensions: [cloneOption(shallow: false, noTags: false)])
-                sh 'tools/ci.sh static meta'
+                // catchError marks the stage as failed and lets the later stages run, so a failed run is published.
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                    sh 'tools/ci.sh static meta'
+                }
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'build/reports/**', allowEmptyArchive: true
+                    stash name: 'reports-static', includes: 'build/reports/**', allowEmpty: true
+                }
             }
         }
         stage('Test') {
@@ -36,7 +45,9 @@ pipeline {
                         steps {
                             checkout scmGit(branches: scm.branches, userRemoteConfigs: scm.userRemoteConfigs,
                                             extensions: [cloneOption(shallow: false, noTags: false)])
-                            sh "tools/ci.sh ${STAGE} meta"
+                            catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                                sh "tools/ci.sh ${STAGE} meta"
+                            }
                         }
                         post {
                             always {
@@ -59,16 +70,19 @@ pipeline {
             steps {
                 checkout scmGit(branches: scm.branches, userRemoteConfigs: scm.userRemoteConfigs,
                                 extensions: [cloneOption(shallow: false, noTags: false)])
-                sh 'tools/ci.sh board meta'
+                catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                    sh 'tools/ci.sh board meta'
+                }
             }
             post {
                 always {
                     junit allowEmptyResults: true, testResults: 'build/reports/junit-board.xml'
                     archiveArtifacts artifacts: 'build/reports/**', allowEmptyArchive: true
+                    stash name: 'reports-board', includes: 'build/reports/**', allowEmpty: true
                 }
             }
         }
-        // The reports of the test stages go to the dashboard, and only from the main branch. The token is a credential.
+        // The reports of all the stages go to the dashboard, and only from the main branch. The token is a credential.
         stage('Publish') {
             when { branch 'main' }
             agent {
@@ -82,7 +96,7 @@ pipeline {
                 checkout scmGit(branches: scm.branches, userRemoteConfigs: scm.userRemoteConfigs,
                                 extensions: [cloneOption(shallow: false, noTags: false)])
                 script {
-                    for (name in ['host', 'asan', 'coverage', 'm4']) {
+                    for (name in ['static', 'host', 'asan', 'coverage', 'm4', 'board']) {
                         unstash "reports-${name}"
                     }
                 }

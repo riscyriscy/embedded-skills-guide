@@ -17,13 +17,14 @@ struct record {
     uint32_t magic;
     uint32_t state;
     uint32_t boots;
-    uint32_t check; /* ~(magic ^ state ^ boots): random memory rarely passes */
+    uint32_t unplanned; /* unplanned resets and faults in a row */
+    uint32_t check; /* ~(magic ^ state ^ boots ^ unplanned): random memory rarely passes */
 };
 static struct record rec __attribute__((section(".noinit")));
 
 static uint32_t check_of(const struct record *r)
 {
-    return ~(r->magic ^ r->state ^ r->boots);
+    return ~(r->magic ^ r->state ^ r->boots ^ r->unplanned);
 }
 
 static void store(uint32_t state)
@@ -40,8 +41,10 @@ enum reset_reason rr_init(void)
         reason = rec.state == STATE_SOFTWARE ? RR_SOFTWARE
                  : rec.state == STATE_FAULT ? RR_FAULT : RR_UNPLANNED;
         rec.boots++;
+        rec.unplanned = reason == RR_SOFTWARE ? 0 : rec.unplanned + 1;
     } else {
         rec.boots = 1;
+        rec.unplanned = 0;
     }
     store(STATE_RUNNING);
     return reason;
@@ -58,6 +61,17 @@ const char *rr_name(enum reset_reason reason)
 unsigned rr_boots(void)
 {
     return rec.boots;
+}
+
+unsigned rr_unplanned(void)
+{
+    return rec.unplanned;
+}
+
+void rr_healthy(void)
+{
+    rec.unplanned = 0;
+    rec.check = check_of(&rec);
 }
 
 static void reset_now(void) __attribute__((noreturn));

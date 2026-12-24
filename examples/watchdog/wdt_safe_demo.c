@@ -15,17 +15,19 @@ static void run_application(void)
     wdt_start(LOAD);
     for (;;) {
         wdt_progress(0u);
-        /* task 1 never reports, as if it waited for a sensor that is not there */
+        /* task 1 never reports, as if it waited for a sensor that is not there, so the run
+           never becomes healthy. An application that works calls rr_healthy() after it has
+           fed the watchdog for a while. */
         wdt_service(3u);
     }
 }
 
 int main(void)
 {
-    enum reset_reason why = rr_init();
+    (void)rr_init();
     unsigned boots = rr_boots();
 
-    if (why == RR_UNPLANNED && boots > MAX_RESETS) {
+    if (rr_unplanned() >= MAX_RESETS) {
         plat_puts("safe mode: the application stopped answering the watchdog "
                   "3 times in a row");
         plat_exit(0);

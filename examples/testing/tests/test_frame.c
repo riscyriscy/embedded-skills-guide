@@ -134,5 +134,37 @@ int main(void)
     RUN_TEST(test_decode_rejects_a_damaged_payload);
     RUN_TEST(test_decode_rejects_a_length_that_exceeds_the_data);
     RUN_TEST(test_decode_refuses_a_payload_one_byte_larger_than_the_buffer);
+#ifdef GAP_TESTS
+    void test_encode_refuses_an_output_buffer_that_is_too_small(void); /* defined below */
+    RUN_TEST(test_encode_refuses_an_output_buffer_that_is_too_small);
+#endif
+#ifdef CRASH_TEST
+    void test_fuzzer_crash_with_a_payload_of_17_bytes_is_refused(void); /* defined below */
+    RUN_TEST(test_fuzzer_crash_with_a_payload_of_17_bytes_is_refused);
+#endif
     plat_exit(UNITY_END());
 }
+
+#ifdef GAP_TESTS
+void test_encode_refuses_an_output_buffer_that_is_too_small(void)
+{
+    const uint8_t sent[3] = {1, 2, 3};
+    uint8_t wire[FRAME_OVERHEAD + 2];
+    TEST_ASSERT_EQUAL_UINT(0, frame_encode(sent, sizeof sent, wire, sizeof wire));
+}
+#endif
+
+#ifdef CRASH_TEST
+/* Found by libFuzzer: the length byte announces 17 bytes, one more than the buffer holds. */
+void test_fuzzer_crash_with_a_payload_of_17_bytes_is_refused(void)
+{
+    static const uint8_t crash[21] = {
+        0xA5, 0x11, 0x51, 0x51, 0x51, 0xFA, 0x0A, 0x03, 0x51, 0x51, 0x51,
+        0x0A, 0x03, 0x08, 0x51, 0x51, 0x51, 0x51, 0x0A, 0x03, 0x08,
+    };
+    uint8_t got[FRAME_MAX_PAYLOAD];
+    size_t got_len = 0;
+    TEST_ASSERT_EQUAL_INT(FRAME_ERR_LENGTH,
+                          frame_decode(crash, sizeof crash, got, sizeof got, &got_len));
+}
+#endif

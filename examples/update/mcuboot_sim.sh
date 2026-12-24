@@ -23,13 +23,17 @@ version=$(awk -F' *= *' '/^(VERSION_MAJOR|VERSION_MINOR|PATCHLEVEL)/ {v = v $2 "
 echo "MCUboot $version"
 
 # run TITLE FEATURES TEST...: the tests build the C code with the options of FEATURES.
+# A run that fails sets failed, and the script ends with that status.
+failed=0
 run() {
     local title=$1 features=$2
     shift 2
     echo "== $title"
-    cargo test --release --features "$features" -- --test-threads=1 --exact "$@" 2>&1 |
+    local log
+    log=$(cargo test --release --features "$features" -- --test-threads=1 --exact "$@" 2>&1) || failed=1
+    printf '%s\n' "$log" |
         grep -E '^test [a-z_]+ \.\.\.|^ok$|^FAILED$' |
-        sed 's/ \.\.\. \[ERR\]/ ...\n[ERR]/' || true
+        sed 's/ \.\.\. \[ERR\]/ ...\n[ERR]/' || failed=1
 }
 
 run "swap mode, ECDSA P-256 signatures" sig-ecdsa \
@@ -38,3 +42,4 @@ run "overwrite mode with downgrade prevention" \
     "sig-ecdsa overwrite-only downgrade-prevention" downgrade_prevention
 run "security counter in the hardware" "sig-ecdsa hw-rollback-protection" \
     hw_prot_failed_security_cnt_check hw_prot_missing_security_cnt
+exit "$failed"

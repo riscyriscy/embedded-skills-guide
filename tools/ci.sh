@@ -16,7 +16,7 @@ mkdir -p "$logs" "$reports"
 
 # Coverage gates. Raise them when the figures rise.
 : "${COV_LINE:=90}" "${COV_BRANCH:=90}"
-# Limits of the part for the size report: 256 KiB of flash and 64 KiB of RAM.
+# Limits of the node's part for the size report: 256 KiB of flash and 64 KiB of RAM.
 : "${FLASH_LIMIT:=262144}" "${RAM_LIMIT:=65536}"
 
 stage_env() { tools/check_env.sh; }
@@ -57,20 +57,33 @@ stage_m4() {
         > "$reports/size.json"
 }
 
-stage_static() { tools/static_check.sh; }
+# The static checks and the scan for secrets. Both run, and the stage fails when either fails.
+stage_static() {
+    local status=0
+    tools/static_check.sh || status=1
+    bash tools/secret_scan.sh || status=1
+    return "$status"
+}
 
 # The documentation: the API reference from the headers, the diagrams and the site. A Doxygen warning or a broken link fails.
 # This stage is not part of "all": a runner needs Doxygen, Graphviz and MkDocs for it.
 stage_docs() { tools/docs.sh; }
 
 # The tests on a board that is connected to the machine of the pipeline. BOARD_TTY
-# names its serial port. The power is cycled before each try, so every run starts from
+# names its serial port. BOARD_FLASH holds the command that builds the image of this
+# commit and writes it to the board. The power is cycled before each try, so every run starts from
 # a board that has just started, and a board that stays silent gets one more cycle
 # (exit status 3 of the test program means silence).
 # This stage is not part of "all": a runner without the board cannot run it.
 stage_board() {
     : "${BOARD_TTY:?BOARD_TTY is not set: the stage needs the serial port of the board}"
     local try status=0
+    if [ -n "${BOARD_FLASH:-}" ]; then
+        tools/board_power.sh cycle || return 1    # a debug probe needs a board with power
+        eval "$BOARD_FLASH" || return 1
+    elif [ -n "${BOARD_RELAY_ON:-}" ]; then
+        echo "board: BOARD_FLASH is not set, so the run tests the image that the board already holds"
+    fi
     for try in 1 2; do
         tools/board_power.sh cycle || return 1
         python3 examples/testing/target_test.py --device "$BOARD_TTY" --baud 115200 \

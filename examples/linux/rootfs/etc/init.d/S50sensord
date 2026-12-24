@@ -5,7 +5,15 @@ DAEMON=/usr/sbin/sensord
 PIDFILE=/run/$NAME.pid
 LOG=/var/log/$NAME.log
 
+running() {
+    start-stop-daemon -K -t -q -p $PIDFILE -x $DAEMON
+}
 start() {
+    # -x /bin/sh below names the program to start, so it cannot find a daemon that already runs.
+    if running; then
+        echo "$NAME is already running"
+        return
+    fi
     echo "Starting $NAME"
     start-stop-daemon -S -b -m -p $PIDFILE -x /bin/sh -- -c "exec $DAEMON >>$LOG 2>&1"
 }
@@ -20,7 +28,7 @@ stop) stop ;;
 restart) stop; start ;;
 reload) start-stop-daemon -K -q -s HUP -p $PIDFILE -x $DAEMON ;;
 status)
-    if start-stop-daemon -K -t -p $PIDFILE -x $DAEMON >/dev/null 2>&1; then
+    if running; then
         echo "$NAME is running, pid $(cat $PIDFILE)"
     else
         echo "$NAME is not running"

@@ -1,5 +1,6 @@
 /* The secure side of a TrustZone-M design: one function that the non-secure side may
-   call. The key stays in secure memory. Build with -mcpu=cortex-m33 -mcmse. */
+   call. The key is in secure memory, and the stand-in signature below gives it to any caller.
+   Build with -mcpu=cortex-m33 -mcmse. */
 #include <arm_cmse.h>
 #include <stddef.h>
 #include <stdint.h>

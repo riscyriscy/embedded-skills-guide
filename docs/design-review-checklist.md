@@ -8,7 +8,7 @@ the design programs.
 - [ ] Every requirement has an id, a value with a unit, a way to verify it and the design element that meets it.
 - [ ] tools/trace.py lists every requirement without a test, and the list is in the review notes.
 
-## Behaviour
+## Behavior
 
 - [ ] The day, the bad day and the very bad day are drawn, and each arrow is a message in the tables.
 - [ ] Every uncommon operation (maintenance, update, recovery) has a state, an exit and a time limit.

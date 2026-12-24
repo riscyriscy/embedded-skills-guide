@@ -94,5 +94,18 @@ int main(void)
     RUN_TEST(test_mean_of_a_full_buffer);
     RUN_TEST(test_median_rejects_a_single_spike);
     RUN_TEST(test_stored_samples_match_what_was_pushed);
+#ifdef GAP_TESTS
+    void test_median_of_fewer_than_three_samples_is_zero(void); /* defined below */
+    RUN_TEST(test_median_of_fewer_than_three_samples_is_zero);
+#endif
     plat_exit(UNITY_END());
 }
+
+#ifdef GAP_TESTS
+void test_median_of_fewer_than_three_samples_is_zero(void)
+{
+    (void)ringbuf_push(&rb, 7);
+    (void)ringbuf_push(&rb, 9);
+    TEST_ASSERT_EQUAL_INT16(0, filter_median3(&rb));
+}
+#endif

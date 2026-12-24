@@ -5,12 +5,12 @@ Status: accepted.
 ## Context
 
 The sensor delivers samples faster than the application reads them when the application is busy. The buffer
-has a fixed capacity because the target has 64 KiB of RAM and no allocator.
+has a fixed capacity because the node has 64 KiB of RAM and no allocator.
 
 ## Decision
 
-A push into a full buffer replaces the oldest sample and returns true. The caller learns that data was lost
-and the newest data is always present.
+A call of `ringbuf_push` on a full buffer replaces the oldest sample and returns true. The caller learns that
+data was lost and the newest data is always present.
 
 ## Consequences
 

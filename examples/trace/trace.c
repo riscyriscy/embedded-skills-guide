@@ -21,11 +21,16 @@ void trace_init(void)
 
 void trace_event(enum trace_id id)
 {
-    uint32_t now = 0xFFFFFFFFu - TIMER1_VALUE;
-    /* Reserving the slot is the only step that must be atomic. An interrupt that
-       comes after it writes its own slot. */
-    uint32_t slot =
-        __atomic_fetch_add(&next, 1u, __ATOMIC_RELAXED) & (TRACE_LENGTH - 1u);
+    uint32_t count = __atomic_load_n(&next, __ATOMIC_RELAXED);
+    uint32_t now;
+    /* The time is read inside the reservation. An interrupt that takes a slot
+       meanwhile makes the exchange fail, and the loop reads the time again, so
+       the records stay in time order. */
+    do {
+        now = 0xFFFFFFFFu - TIMER1_VALUE;
+    } while (!__atomic_compare_exchange_n(&next, &count, count + 1u, 1, __ATOMIC_RELAXED,
+                                          __ATOMIC_RELAXED));
+    uint32_t slot = count & (TRACE_LENGTH - 1u);
     ring[slot].time = now;
     ring[slot].id = (uint32_t)id;
 }
