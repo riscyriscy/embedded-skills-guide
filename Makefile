@@ -9,7 +9,8 @@ AR        := arm-none-eabi-ar
 SIZE      := arm-none-eabi-size
 CPU       := -mcpu=cortex-m4 -mthumb -mfloat-abi=soft
 CFLAGS    := $(CPU) -ffunction-sections -fdata-sections -ffile-prefix-map=$(CURDIR)=. -Os -DNDEBUG
-LDFLAGS   := $(CPU) -Wl,--gc-sections --specs=nano.specs -nostartfiles -Tplatform/arm-m4/link.ld
+LDSCRIPT  := platform/arm-m4/link.ld
+LDFLAGS   := $(CPU) -Wl,--gc-sections --specs=nano.specs -nostartfiles -T$(LDSCRIPT)
 PLAT_SRC  := platform/arm-m4/platform_semihost.c
 STARTUP   := platform/arm-m4/startup.c
 RUN       := qemu-system-arm -machine mps2-an386 -nographic -semihosting-config enable=on,target=native -kernel
@@ -17,6 +18,7 @@ else ifeq ($(PLATFORM),host)
 CC        := cc
 AR        := ar
 CFLAGS    := -g
+LDSCRIPT  :=
 PLAT_SRC  := platform/host/platform_host.c
 RUN       :=
 else
@@ -60,7 +62,8 @@ $(BUILD)/version.o: $(BUILD)/version.c $(BUILD)/flags.txt
 # FORCE makes these two rules run on every build. Each one writes its file only when the content changes.
 $(BUILD)/flags.txt: FORCE
 	@mkdir -p $(BUILD)
-	$(Q)echo '$(CC) $(CPPFLAGS) $(CFLAGS) $(EXTRA_CFLAGS) $(WARN)' | cmp -s - $@ || echo '$(CC) $(CPPFLAGS) $(CFLAGS) $(EXTRA_CFLAGS) $(WARN)' > $@
+	$(Q)f='$(CC) $(CPPFLAGS) $(CFLAGS) $(EXTRA_CFLAGS) $(WARN) $(LDFLAGS)'; \
+	    echo "$$f" | cmp -s - $@ || echo "$$f" > $@
 
 $(BUILD)/version.c: lib/src/version.c.in FORCE
 	@mkdir -p $(BUILD)
@@ -70,6 +73,8 @@ $(BUILD)/version.c: lib/src/version.c.in FORCE
 	    cmp -s $@.tmp $@ && rm $@.tmp || mv $@.tmp $@
 
 # Archives, then programs. The archives come after the objects that use them.
+# A program also depends on the linker script. filter-out keeps the script off the command line,
+# where -T names it already.
 $(BUILD)/libsensor.a: $(LIB_OBJ)
 	$(ECHO) "  AR    $@"
 	$(Q)rm -f $@ && $(AR) rcs $@ $^
@@ -78,13 +83,15 @@ $(BUILD)/libplatform.a: $(PLAT_OBJ)
 	$(ECHO) "  AR    $@"
 	$(Q)rm -f $@ && $(AR) rcs $@ $^
 
-$(BUILD)/sensor_demo: $(START_OBJ) $(BUILD)/obj/app/main.o $(BUILD)/libsensor.a $(BUILD)/libplatform.a
+$(BUILD)/sensor_demo: $(START_OBJ) $(BUILD)/obj/app/main.o $(BUILD)/libsensor.a \
+                      $(BUILD)/libplatform.a $(LDSCRIPT)
 	$(ECHO) "  LD    $@"
-	$(Q)$(CC) $(LDFLAGS) $^ -o $@
+	$(Q)$(CC) $(LDFLAGS) $(filter-out $(LDSCRIPT),$^) -o $@
 
-$(BUILD)/test_sensor: $(START_OBJ) $(BUILD)/obj/test/test_sensor.o $(BUILD)/libsensor.a $(BUILD)/libplatform.a
+$(BUILD)/test_sensor: $(START_OBJ) $(BUILD)/obj/test/test_sensor.o $(BUILD)/libsensor.a \
+                      $(BUILD)/libplatform.a $(LDSCRIPT)
 	$(ECHO) "  LD    $@"
-	$(Q)$(CC) $(LDFLAGS) $^ -o $@
+	$(Q)$(CC) $(LDFLAGS) $(filter-out $(LDSCRIPT),$^) -o $@
 
 test: all
 	$(Q)$(RUN) $(BUILD)/test_sensor 2>&1

@@ -61,7 +61,7 @@ jobs:
   # The reports of all jobs go to the dashboard, and only from the main branch. The token is a secret of the repository.
   publish:
     if: github.ref == 'refs/heads/main' && !cancelled()
-    needs: check
+    needs: [check, board]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     container: ghcr.io/example/sensorfw-ci:1

@@ -15,9 +15,12 @@ nav:
   - Architecture: architecture.md
   - Building: building.md
   - Releasing: releasing.md
+  - Reviews: [review-checklist.md, design-review-checklist.md]
   - Decisions:
       - decisions/index.md
       - "0001 The ring buffer overwrites": decisions/0001-ring-buffer-overwrites.md
+      - "0002 Four DMA slots": decisions/0002-four-dma-slots.md
+      - "0003 Frame blocks are handed over": decisions/0003-frame-blocks-are-handed-over.md
 exclude_docs: |
   Doxyfile
   *.dot

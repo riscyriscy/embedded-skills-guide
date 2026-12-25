@@ -32,8 +32,10 @@ jobs:
           SIGN_KEY="$RUNNER_TEMP/release-key.pem" tools/release.sh make
           tools/verify_release.sh "build/release/$GITHUB_REF_NAME" "$RUNNER_TEMP/release-key.pub.pem"
           rm -f "$RUNNER_TEMP/release-key.pem"
-      # The files for the customer go to the release. The files with the symbols stay with us (a store that keeps
-      # them as long as a device with this version can exist; the 90 days of an artifact are the most GitHub allows).
+      # The files for the customer go to the release. The files with the symbols stay out of it. This example keeps
+      # them as a workflow artifact, which GitHub deletes after 90 days at most and which anyone who is signed in
+      # can download from a public repository. A product copies them to a private store that keeps them as long as
+      # a device with this version can exist.
       - uses: softprops/action-gh-release@v2
         with:
           body_path: build/release/${{ github.ref_name }}/RELEASE-NOTES.md
@@ -48,4 +50,5 @@ jobs:
           path: |
             build/release/${{ github.ref_name }}/*.debug.elf
             build/release/${{ github.ref_name }}/*.map
+            build/release/${{ github.ref_name }}/symbols.sha256
           retention-days: 90
