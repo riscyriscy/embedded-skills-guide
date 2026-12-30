@@ -1,0 +1,12 @@
+# Checks that report code smells. Used by check.sh, apart from the .clang-tidy of the project.
+Checks: >
+  -*,
+  readability-function-cognitive-complexity,
+  readability-function-size,
+  readability-magic-numbers,
+  bugprone-easily-swappable-parameters
+CheckOptions:
+  readability-function-cognitive-complexity.Threshold: 10
+  readability-function-size.ParameterThreshold: 4
+  readability-function-size.NestingThreshold: 3
+  bugprone-easily-swappable-parameters.MinimumLength: 2
