@@ -21,7 +21,7 @@ jobs:
   check:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    container: ghcr.io/example/sensorfw-ci:1
+    container: ghcr.io/riscyriscy/sensorfw-ci:1
     strategy:
       fail-fast: false
       matrix:
@@ -64,7 +64,7 @@ jobs:
     needs: [check, board]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    container: ghcr.io/example/sensorfw-ci:1
+    container: ghcr.io/riscyriscy/sensorfw-ci:1
     steps:
       - uses: actions/checkout@v6
         with:

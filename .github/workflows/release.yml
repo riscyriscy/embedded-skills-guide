@@ -13,7 +13,7 @@ jobs:
   release:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    container: ghcr.io/example/sensorfw-ci:1
+    container: ghcr.io/riscyriscy/sensorfw-ci:1
     steps:
       # The tags are needed: the script stops when the commit has no tag.
       - uses: actions/checkout@v6
