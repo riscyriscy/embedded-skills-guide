@@ -102,10 +102,10 @@ stage_meta() {
     describe=$(git describe --tags --always --dirty)
     commit=$(git rev-parse HEAD)
     subject=$(git log -1 --format=%s)
-    subject=${subject//[\"\\]/}    # no quotes or backslashes, and
-    subject=${subject//[[:cntrl:]]/}   # no control characters, so the JSON stays valid
-    printf '{"version": "%s", "commit": "%s", "subject": "%s", "time": "%s"}\n' \
-        "$describe" "$commit" "$subject" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$reports/meta.json"
+    # A commit subject can hold any character. jq writes each value as a JSON string and escapes it.
+    jq -n --arg version "$describe" --arg commit "$commit" --arg subject "$subject" \
+        --arg time "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+        '{version: $version, commit: $commit, subject: $subject, time: $time}' > "$reports/meta.json"
 }
 
 # Sends the reports of the run to the dashboard. DASHBOARD_URL is the address, SFW_TOKEN comes from the secret store

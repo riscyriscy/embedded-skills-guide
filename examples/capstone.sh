@@ -19,7 +19,7 @@ git describe --tags --always
 step "pipeline: env static host asan coverage m4 docs meta"
 tools/ci.sh env static host asan coverage m4 docs meta
 cp build/m4-release/app/sensor_demo.bin "$work/old.bin"
-old=$(sed -n 's/.*"version": "\([^"]*\)".*/\1/p' build/reports/meta.json)
+old=$(jq -r .version build/reports/meta.json)
 
 step "release $version: raise the version, commit, tag"
 sed -i "s/^project(sensorfw VERSION [0-9.]*/project(sensorfw VERSION $version/" CMakeLists.txt
