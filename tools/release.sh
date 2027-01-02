@@ -6,7 +6,7 @@
 # built from nothing, tested, stamped with the tag, signed and listed in SHA256SUMS. tools/verify_release.sh
 # checks the result. IMGTOOL replaces the way imgtool (the signing tool of MCUboot) is started.
 set -eu
-cd "$(git rev-parse --show-toplevel)"
+root=$(git rev-parse --show-toplevel) && cd "$root" || exit 1
 imgtool=${IMGTOOL:-uvx --from imgtool==2.5.0 imgtool}
 
 die() { echo "release: $*" >&2; exit 1; }

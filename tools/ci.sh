@@ -8,7 +8,7 @@
 # The stages are called through "stage_$name", which ShellCheck cannot follow.
 # shellcheck disable=SC2317
 set -u
-cd "$(git rev-parse --show-toplevel)" || exit 1
+root=$(git rev-parse --show-toplevel) && cd "$root" || exit 1
 root=$PWD
 logs=$root/build/logs
 reports=$root/build/reports

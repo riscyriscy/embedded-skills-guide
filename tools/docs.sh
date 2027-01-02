@@ -3,7 +3,7 @@
 # The site is written to build/docs/site. A Doxygen warning or a broken link stops the build.
 # Usage: tools/docs.sh
 set -eu
-cd "$(git rev-parse --show-toplevel)"
+root=$(git rev-parse --show-toplevel) && cd "$root" || exit 1
 for tool in doxygen dot mkdocs; do
     command -v "$tool" > /dev/null || { echo "docs: $tool is not installed" >&2; exit 1; }
 done

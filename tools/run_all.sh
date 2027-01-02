@@ -2,7 +2,7 @@
 # Runs the host and the Cortex-M4 workflows at the same time and reports both results.
 # The log of each run goes to build/logs. Exit status 1 when any run fails.
 set -u
-cd "$(git rev-parse --show-toplevel)" || exit 1
+root=$(git rev-parse --show-toplevel) && cd "$root" || exit 1
 mkdir -p build/logs
 
 presets=(ci-host ci-m4)

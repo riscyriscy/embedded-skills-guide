@@ -11,7 +11,7 @@
 #if defined(USE_ATOMIC)
 static atomic_long counter;
 #else
-static long counter;
+static volatile long counter; /* volatile does not make it safe */
 #endif
 #ifdef USE_MUTEX
 static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;

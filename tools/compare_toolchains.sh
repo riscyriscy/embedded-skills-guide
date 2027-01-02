@@ -5,7 +5,7 @@
 # For a target, use the same steps with a toolchain file for each version (cmake/arm-none-eabi.cmake).
 set -u
 old=${1:?old compiler, for example gcc-13}; new=${2:?new compiler, for example gcc-14}
-cd "$(git rev-parse --show-toplevel)" || exit 1
+root=$(git rev-parse --show-toplevel) && cd "$root" || exit 1
 out=build/toolchains; rm -rf "$out"; mkdir -p "$out"
 run() {   # run <compiler>
     local cc=$1 dir=$out/$1

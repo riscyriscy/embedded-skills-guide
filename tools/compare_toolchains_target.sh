@@ -6,7 +6,7 @@
 # An empty string means the toolchain that is on the PATH.
 set -u
 old=${1?old bin directory}; new=${2?new bin directory}
-cd "$(git rev-parse --show-toplevel)" || exit 1
+root=$(git rev-parse --show-toplevel) && cd "$root" || exit 1
 out=build/toolchains-m4; rm -rf "$out"; mkdir -p "$out"
 run() {   # run <label> <bin directory>
     local label=$1 bin=$2 dir=$out/$1

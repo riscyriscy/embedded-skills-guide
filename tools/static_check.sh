@@ -4,7 +4,7 @@
 # The checks are called through "$check", which ShellCheck cannot follow.
 # shellcheck disable=SC2317
 set -u
-cd "$(git rev-parse --show-toplevel)" || exit 1
+root=$(git rev-parse --show-toplevel) && cd "$root" || exit 1
 mkdir -p build/logs
 
 # Warnings that the build treats as errors. The sources of the target are checked with the target compiler.

@@ -4,7 +4,7 @@
 # Exit status 1 when anything is missing. Run it from the pipeline, since a file of instructions that
 # names a script that was renamed makes an assistant run a command that fails.
 set -u
-cd "$(git rev-parse --show-toplevel)" || exit 1
+root=$(git rev-parse --show-toplevel) && cd "$root" || exit 1
 file=${1:-AGENTS.md}
 stages=$(sed -n 's/^# Usage: tools\/ci.sh stage \[stage \.\.\.\] *stages: //p' tools/ci.sh)
 bad=0 checked=0
